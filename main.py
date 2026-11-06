@@ -25,6 +25,10 @@ def main():
         ],
     )
 
+    x = response.usage.prompt_tokens
+    y = response.usage.completion_tokens
+    print(f"Prompt tokens: {x}\nResponse tokens: {y}")
+
     print(response.choices[0].message.content)
 
 if __name__ == "__main__":
