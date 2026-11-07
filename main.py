@@ -1,4 +1,5 @@
 import os
+import argparse
 from dotenv import load_dotenv
 from openai import OpenAI
 
@@ -15,19 +16,25 @@ def main():
         api_key=api_key,
     )
 
+    parser = argparse.ArgumentParser(description="Chatbot")
+    parser.add_argument("user_prompt", type=str, help="User prompt")
+    parser.add_argument("--verbose", action="store_true", help="Enable verbose output")
+    args = parser.parse_args()
+
+    messages = [
+        {"role": "user", "content": args.user_prompt},
+    ]
+
     response = client.chat.completions.create(
         model="openrouter/free",
-        messages=[
-            {
-                "role": "user",
-                "content": "Why is Boot.dev such a great place to learn backend development? Use one paragraph maximum.",
-            }
-        ],
+        messages=messages,
     )
 
-    x = response.usage.prompt_tokens
-    y = response.usage.completion_tokens
-    print(f"Prompt tokens: {x}\nResponse tokens: {y}")
+    if args.verbose:
+        print(f"User prompt: {args.user_prompt}")
+        x = response.usage.prompt_tokens
+        y = response.usage.completion_tokens
+        print(f"Prompt tokens: {x}\nResponse tokens: {y}")
 
     print(response.choices[0].message.content)
 
